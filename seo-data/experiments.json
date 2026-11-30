@@ -14,24 +14,24 @@
   "experiments": [
     {
       "id": "exp-2026-07-21-homepage-ctr",
-      "started": null,
-      "change": "PLANNED: homepage title/meta rewrite targeting 'car detailing near me' CTR (currently pos 7.1, 189 impr/28d, 1.06% CTR)",
-      "hypothesis": "Homepage is in striking distance (pos 7) for the highest-volume local term (880/mo); a benefit-led title (price anchor + 'We Come to You' + 5.0 stars) should lift CTR toward 3-5%",
+      "started": "2026-11-30",
+      "change": "Homepage title rewrite: 'Mobile Car Detailing Columbia & Lexington SC | 5-Star Rated | Mikah's' → 'Car Detailing Near Me — Columbia SC | From $100 | 5.0★ | We Come to You'. Meta description updated with price anchors. Files: src/pages/HomePage.tsx, scripts/generate-all-pages-html.ts",
+      "hypothesis": "Homepage ranks pos 9.0 for 'car detailing near me' (6 impr/wk, 0 clicks). Putting the query first in the title + adding price anchor 'From $100' + 'We Come to You' should lift CTR from 0% toward 3-5%.",
       "target_queries": ["car detailing near me", "auto detailing near me", "detailing near me"],
       "target_pages": ["https://mikahsmobiledetailingsc.com/"],
-      "baseline": "28d: clicks 21, impr 1983, ctr 1.06%, pos 13.0 (homepage overall)",
-      "review_after": null,
+      "baseline": "7d Nov 21-27: homepage clicks=4, impr=64, ctr=6.2%, pos=26.2. Query 'car detailing near me': 0 clicks, 6 impr, 0% CTR, pos=9.0",
+      "review_after": "2026-12-14",
       "status": "open"
     },
     {
       "id": "exp-2026-07-21-pricing-blog-zero-ctr",
-      "started": null,
-      "change": "PLANNED: fix /blog/car-detailing-prices-value-breakdown/ - 2,011 impressions, 0 clicks, pos 45. Retitle to match actual queries, add price table near top, internal-link from /pricing",
-      "hypothesis": "Page has huge impression volume with zero clicks; better title/meta + on-page price answers should convert impressions to clicks and lift position",
-      "target_queries": ["car detailing prices", "auto detailing cost", "how much does car detailing cost"],
+      "started": "2026-11-30",
+      "change": "Blog post title rewrite: 'Car Detailing Near Me: What It Should Cost (Columbia SC)' → 'How Much Does Car Detailing Cost? Columbia SC Prices (2026)'. Fixed metaDescription (was '$150' — corrected to match published prices: exterior from $100). Files: src/data/blog.ts, src/content/blog/car-detailing-prices-value-breakdown.json",
+      "hypothesis": "Blog page has 256 impr/wk with 0 clicks at pos 61. Top queries hitting it are 'how much does car detailing cost' (30 impr, pos 72), 'car detailing prices' (23 impr, pos 41), 'car detailing cost' (19 impr, pos 46). Title now matches the exact high-volume question. Fixing the wrong price in meta ($150→$100) removes a credibility mismatch.",
+      "target_queries": ["how much does car detailing cost", "car detailing prices", "car detailing cost", "how much is car detailing"],
       "target_pages": ["https://mikahsmobiledetailingsc.com/blog/car-detailing-prices-value-breakdown/"],
-      "baseline": "28d: clicks 0, impr 2011, ctr 0%, pos 45.4",
-      "review_after": null,
+      "baseline": "7d Nov 21-27: clicks=0, impr=256, ctr=0%, pos=61.2",
+      "review_after": "2026-12-14",
       "status": "open"
     },
     {
@@ -43,6 +43,17 @@
       "target_pages": ["https://mikahsmobiledetailingsc.com/pricing/"],
       "baseline": "28d: /pricing/ 6 clicks/2743 impr/pos 17.4 ; /pricing 5 clicks/1270 impr/pos 24.3",
       "review_after": null,
+      "status": "open"
+    },
+    {
+      "id": "exp-2026-11-30-odor-removal-ctr",
+      "started": "2026-11-30",
+      "change": "Odor removal page title rewrite: 'Car Odor & Stain Removal Columbia SC | From $250' → 'Car Odor Removal Near Me — Columbia SC | From $250 | We Come to You'. Meta description updated to lead with 'near me'. Files: src/pages/OdorStainRemovalPage.tsx, scripts/generate-all-pages-html.ts",
+      "hypothesis": "Page ranks pos 10.8 for 'car odor removal near me' (16 impr/wk, 0 clicks) — big position jump from pos 32.9 the prior week. Putting 'near me' in the title should lift CTR on this high-intent query. 'We Come to You' adds differentiator.",
+      "target_queries": ["car odor removal near me", "odor removal car service near me", "pet odor removal car near me"],
+      "target_pages": ["https://mikahsmobiledetailingsc.com/services/odor-stain-removal/"],
+      "baseline": "7d Nov 21-27: 0 clicks, 16 impr, 0% CTR, pos=10.8 for 'car odor removal near me'",
+      "review_after": "2026-12-14",
       "status": "open"
     }
   ]
