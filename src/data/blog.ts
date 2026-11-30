@@ -164,10 +164,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 'blog-009',
-    title: 'Car Detailing Near Me: What It Should Cost (Columbia SC)',
+    title: 'How Much Does Car Detailing Cost? Columbia SC Prices (2026)',
     slug: 'car-detailing-prices-value-breakdown',
-    excerpt: 'What car detailing should cost near Columbia SC, what you get at each level, and how to spot real value. Mobile service from $150 - we come to you.',
-    metaDescription: 'Car detailing near me in Columbia SC: from $150, we come to you. 5.0-star rated, IDA certified. Call (803) 667-8731 or book online in minutes.',
+    excerpt: 'What car detailing costs near Columbia SC: exterior from $100, basic detail $225, full reset $375. What\'s included at each price point, and how to judge real value.',
+    metaDescription: 'How much does car detailing cost near you? Columbia SC prices: exterior from $100, basic detail $225, full reset $375. 5.0★ mobile service — we come to you. (803) 667-8731.',
     author: 'Mikah',
     authorJobTitle: 'Professional Auto Detailer',
     datePublished: '2024-03-15',
