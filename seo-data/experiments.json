@@ -19,19 +19,20 @@
       "hypothesis": "Homepage is in striking distance (pos 7) for the highest-volume local term (880/mo); a benefit-led title (price anchor + 'We Come to You' + 5.0 stars) should lift CTR toward 3-5%",
       "target_queries": ["car detailing near me", "auto detailing near me", "detailing near me"],
       "target_pages": ["https://mikahsmobiledetailingsc.com/"],
-      "baseline": "28d: clicks 21, impr 1983, ctr 1.06%, pos 13.0 (homepage overall)",
+      "baseline": "28d: clicks 21, impr 1983, ctr 1.06%, pos 13.0 (homepage overall); 7d Dec-07: pos 7.7 for 'car detailing near me', 7 impr, 0 clicks",
       "review_after": null,
-      "status": "open"
+      "status": "open",
+      "outcome": "Still unexecuted as of 2026-12-07 (4+ months since planned). Volume this week: homepage 78 impr/2 clicks overall, pos 29. Priority downgraded this cycle due to low weekly impression count — revisit when impressions rebuild."
     },
     {
       "id": "exp-2026-07-21-pricing-blog-zero-ctr",
-      "started": null,
-      "change": "PLANNED: fix /blog/car-detailing-prices-value-breakdown/ - 2,011 impressions, 0 clicks, pos 45. Retitle to match actual queries, add price table near top, internal-link from /pricing",
-      "hypothesis": "Page has huge impression volume with zero clicks; better title/meta + on-page price answers should convert impressions to clicks and lift position",
-      "target_queries": ["car detailing prices", "auto detailing cost", "how much does car detailing cost"],
+      "started": "2026-12-07",
+      "change": "Retitled /blog/car-detailing-prices-value-breakdown/ from 'Car Detailing Near Me: What It Should Cost (Columbia SC)' to 'How Much Does Car Detailing Cost? Columbia SC 2026 Prices'. Updated metaDescription to include price anchors: exterior $150, interior $350, Full Reset $375, ceramic $850. File: src/data/blog.ts",
+      "hypothesis": "Page gets 145 impr/week with 0 clicks at pos 60.8. Top queries are cost/price informational ('car detailing prices' 22 impr, 'how much does car detailing cost' 21 impr). Title now matches query intent directly — should lift CTR and gradually improve position.",
+      "target_queries": ["car detailing prices", "how much does car detailing cost", "car detailing cost", "how much is car detailing", "auto detailing cost"],
       "target_pages": ["https://mikahsmobiledetailingsc.com/blog/car-detailing-prices-value-breakdown/"],
-      "baseline": "28d: clicks 0, impr 2011, ctr 0%, pos 45.4",
-      "review_after": null,
+      "baseline": "7d Nov28-Dec4: clicks 0, impr 145, ctr 0%, pos 60.8",
+      "review_after": "2026-12-21",
       "status": "open"
     },
     {
@@ -41,8 +42,31 @@
       "hypothesis": "Consolidating the split should merge ranking signals and lift the surviving URL's position",
       "target_queries": ["car detailing prices columbia sc", "auto detail price list"],
       "target_pages": ["https://mikahsmobiledetailingsc.com/pricing/"],
-      "baseline": "28d: /pricing/ 6 clicks/2743 impr/pos 17.4 ; /pricing 5 clicks/1270 impr/pos 24.3",
+      "baseline": "28d Jul21: /pricing/ 6 clicks/2743 impr/pos 17.4 ; /pricing 5 clicks/1270 impr/pos 24.3. Dec-07 7d: /pricing/ 237 impr/1 click/0.42% CTR/pos 66.1",
       "review_after": null,
+      "status": "open",
+      "outcome": "Still unexecuted. Pricing page now shows 237 impr/week at pos 66 — position has worsened significantly since July. Canonical split still needs investigation."
+    },
+    {
+      "id": "exp-2026-12-07-irmo-sc-ctr",
+      "started": "2026-12-07",
+      "change": "Rewrote /locations/irmo-sc/ title from 'Car Detailing Irmo SC | Mobile Service' to 'Mobile Car Detailing Irmo SC | We Come to You — Mikah's Auto Detailing'. Updated description to lead with mobile benefit. File: scripts/generate-all-pages-html.ts",
+      "hypothesis": "Page is in striking distance (pos 18.8) with 44 impr and 0 clicks. 'We Come to You' + mobile-first title mirrors the proven pattern on Lexington/West Columbia pages. Should lift CTR from 0% toward 2-3%.",
+      "target_queries": ["car detailing irmo sc", "mobile detailing irmo sc", "auto detailing irmo sc", "detailing near me irmo"],
+      "target_pages": ["https://mikahsmobiledetailingsc.com/locations/irmo-sc/"],
+      "baseline": "7d Nov28-Dec4: clicks 0, impr 44, ctr 0%, pos 18.8",
+      "review_after": "2026-12-21",
+      "status": "open"
+    },
+    {
+      "id": "exp-2026-12-07-mobile-vs-shop-ctr",
+      "started": "2026-12-07",
+      "change": "Rewrote /blog/mobile-vs-shop-detailing-comparison/ title from 'Mobile vs Shop Detailing: Comparison' to 'Mobile Car Detailing vs Shop: Which Is Better? (Columbia SC 2026)'. Updated metaDescription with benefit + price anchor. File: src/data/blog.ts",
+      "hypothesis": "Page is in striking distance (pos 10) with 12 impr and 0 clicks. Generic 'Comparison' title earns zero CTR. A question-format title + local anchor should trigger curiosity clicks from searchers in consideration phase.",
+      "target_queries": ["mobile vs shop detailing", "mobile detailing vs shop", "is mobile detailing worth it", "mobile car detailing comparison"],
+      "target_pages": ["https://mikahsmobiledetailingsc.com/blog/mobile-vs-shop-detailing-comparison/"],
+      "baseline": "7d Nov28-Dec4: clicks 0, impr 12, ctr 0%, pos 10",
+      "review_after": "2026-12-21",
       "status": "open"
     }
   ]
