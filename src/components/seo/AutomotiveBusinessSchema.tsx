@@ -144,7 +144,7 @@ export const generateAutomotiveBusinessSchema = (
 
     // Payment Methods
     paymentAccepted: [
-      'Cash', 'Check', 'Zelle', 'Credit Card', 'Debit Card'
+      'Cash', 'Check', 'Credit Card', 'Debit Card', 'PayPal', 'Zelle', 'Cash App'
     ],
 
     // Price Range
