@@ -1,5 +1,6 @@
 import React from 'react';
 import { BusinessInfo, AggregateRatingInfo, ReviewInfo } from './StructuredData';
+import { cleanSchema } from './cleanSchema';
 
 interface LocationSpecificData {
   locationSlug: string;
@@ -170,7 +171,7 @@ export const AdvancedSchemaMarkup: React.FC<AdvancedSchemaMarkupProps> = ({
           availability: 'https://schema.org/InStock',
           itemOffered: {
             '@type': 'Service',
-            name: 'Premium Mobile Detailing',
+            name: 'Factory Reset Detail',
             category: 'Premium Auto Detailing',
             areaServed: location
           },
@@ -381,7 +382,7 @@ export const AdvancedSchemaMarkup: React.FC<AdvancedSchemaMarkupProps> = ({
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schemas)
+        __html: JSON.stringify(cleanSchema(schemas))
       }}
     />
   );
@@ -427,7 +428,7 @@ export const getLocationData = (locationSlug: string): LocationSpecificData => {
       ],
       pricing: {
         basic: '225',
-        premium: '400',
+        premium: '375',
         ceramic: 'Quote',
         paintCorrection: 'Quote'
       }
@@ -469,7 +470,7 @@ export const getLocationData = (locationSlug: string): LocationSpecificData => {
       ],
       pricing: {
         basic: '225',
-        premium: '400',
+        premium: '375',
         ceramic: 'Quote',
         paintCorrection: 'Quote'
       }
@@ -509,7 +510,7 @@ export const getLocationData = (locationSlug: string): LocationSpecificData => {
       ],
       pricing: {
         basic: '225',
-        premium: '400',
+        premium: '375',
         ceramic: 'Quote',
         paintCorrection: 'Quote'
       }
@@ -548,7 +549,7 @@ export const getLocationData = (locationSlug: string): LocationSpecificData => {
       ],
       pricing: {
         basic: '225',
-        premium: '400',
+        premium: '375',
         ceramic: 'Quote',
         paintCorrection: 'Quote'
       }
@@ -587,7 +588,7 @@ export const getLocationData = (locationSlug: string): LocationSpecificData => {
       ],
       pricing: {
         basic: '225',
-        premium: '400',
+        premium: '375',
         ceramic: 'Quote',
         paintCorrection: 'Quote'
       }
@@ -629,7 +630,7 @@ export const getLocationData = (locationSlug: string): LocationSpecificData => {
       ],
       pricing: {
         basic: '225',
-        premium: '400',
+        premium: '375',
         ceramic: 'Quote',
         paintCorrection: 'Quote'
       }
@@ -669,7 +670,7 @@ export const getLocationData = (locationSlug: string): LocationSpecificData => {
       ],
       pricing: {
         basic: '225',
-        premium: '400',
+        premium: '375',
         ceramic: 'Quote',
         paintCorrection: 'Quote'
       }
@@ -709,7 +710,7 @@ export const getLocationData = (locationSlug: string): LocationSpecificData => {
       ],
       pricing: {
         basic: '225',
-        premium: '400',
+        premium: '375',
         ceramic: 'Quote',
         paintCorrection: 'Quote'
       }
@@ -751,7 +752,7 @@ export const getLocationData = (locationSlug: string): LocationSpecificData => {
       ],
       pricing: {
         basic: '225',
-        premium: '400',
+        premium: '375',
         ceramic: 'Quote',
         paintCorrection: 'Quote'
       }

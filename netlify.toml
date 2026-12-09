@@ -5,6 +5,418 @@
 
 # Canonical: collapse /locations/west-columbia-sc and all children → /locations/west-columbia
 # Targets carry the trailing slash so Netlify doesn't add a second 301 hop.
+# 2026-12 blog consolidation: ~31 posts targeted the same local "car/mobile/auto
+# detailing Columbia/Lexington/near me" queries and cannibalized the money pages
+# (15 own URLs ranked pos 26-83 for "auto detailing columbia sc"). Each now 301s to
+# the page that should rank. See docs/seo-audit-2026-12-08.md.
+[[redirects]]
+  from = "/blog/ultimate-guide-mobile-car-detailing-columbia-sc"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ultimate-guide-mobile-car-detailing-columbia-sc/*"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/02-mobile-car-detailing-columbia-sc-guide"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/02-mobile-car-detailing-columbia-sc-guide/*"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-car-detail-columbia-sc"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-car-detail-columbia-sc/*"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-columbia-sc-complete"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-columbia-sc-complete/*"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-columbia-sc-2026-guide"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-columbia-sc-2026-guide/*"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/good-mobile-car-detailing-services-columbia-sc"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/good-mobile-car-detailing-services-columbia-sc/*"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/anyone-know-mobile-car-detailer-columbia"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/anyone-know-mobile-car-detailer-columbia/*"
+  to = "/services/mobile-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detail-columbia-sc"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detail-columbia-sc/*"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detailing-columbia-sc-complete"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detailing-columbia-sc-complete/*"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detailing-columbia-sc-2026"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detailing-columbia-sc-2026/*"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/best-auto-detailing-columbia-sc"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/best-auto-detailing-columbia-sc/*"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/04-auto-detailing-services-columbia-sc"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/04-auto-detailing-services-columbia-sc/*"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/professional-car-detailing-columbia-sc-guide"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/professional-car-detailing-columbia-sc-guide/*"
+  to = "/locations/columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/01-best-car-detailing-near-me-columbia-sc"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/01-best-car-detailing-near-me-columbia-sc/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/finding-best-car-detailing-near-me"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/finding-best-car-detailing-near-me/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detailing-near-me-columbia-sc"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detailing-near-me-columbia-sc/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detailing-near-me-columbia"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detailing-near-me-columbia/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/auto-detailing-near-me-columbia-sc"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/auto-detailing-near-me-columbia-sc/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-near-me-columbia-sc"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-near-me-columbia-sc/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-near-me-2026"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-near-me-2026/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/best-car-detailing-lexington-sc"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/best-car-detailing-lexington-sc/*"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/auto-detailing-lexington-sc"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/auto-detailing-lexington-sc/*"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detailing-lexington-sc-2026"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/car-detailing-lexington-sc-2026/*"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-car-detailing-lexington-sc-2026"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-car-detailing-lexington-sc-2026/*"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-car-detailing-lexington-sc-complete-guide"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-car-detailing-lexington-sc-complete-guide/*"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-car-wash-lexington-sc-guide"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-car-wash-lexington-sc-guide/*"
+  to = "/locations/lexington-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-columbia-sc-prices-2025"
+  to = "/pricing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-columbia-sc-prices-2025/*"
+  to = "/pricing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-columbia-sc-prices-guide"
+  to = "/pricing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/mobile-detailing-columbia-sc-prices-guide/*"
+  to = "/pricing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ceramic-coating-near-me-columbia-sc"
+  to = "/services/ceramic-coating/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ceramic-coating-near-me-columbia-sc/*"
+  to = "/services/ceramic-coating/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ceramic-coating-columbia-sc-pro"
+  to = "/services/ceramic-coating/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ceramic-coating-columbia-sc-pro/*"
+  to = "/services/ceramic-coating/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/interior-car-detailing-columbia-sc"
+  to = "/services/interior-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/interior-car-detailing-columbia-sc/*"
+  to = "/services/interior-detailing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/03-mobile-auto-detailing-vs-traditional-shops"
+  to = "/blog/mobile-vs-shop-detailing-comparison/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/03-mobile-auto-detailing-vs-traditional-shops/*"
+  to = "/blog/mobile-vs-shop-detailing-comparison/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/05-interior-car-detailing-deep-cleaning"
+  to = "/blog/interior-car-detailing-complete-guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/05-interior-car-detailing-deep-cleaning/*"
+  to = "/blog/interior-car-detailing-complete-guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/full-service-car-wash-vs-detailing-columbia-sc"
+  to = "/blog/car-wash-vs-detailing-columbia-sc/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/full-service-car-wash-vs-detailing-columbia-sc/*"
+  to = "/blog/car-wash-vs-detailing-columbia-sc/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/locations/west-columbia-sc"
   to = "/locations/west-columbia/"

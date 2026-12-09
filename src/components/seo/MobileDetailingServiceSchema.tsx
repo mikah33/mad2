@@ -3,6 +3,8 @@
  * Targeting high-volume keywords: "detailing car near me", "automotive detail near me"
  */
 
+import { generateServiceOfferCatalog } from '../../data/pricing';
+
 const baseUrl = 'https://mikahsmobiledetailingsc.com';
 
 export interface MobileDetailingServiceOptions {
@@ -242,51 +244,8 @@ export const generateMobileDetailingServiceSchema = (
 
   // Add service packages if requested
   if (includePackages && serviceType === 'mobile-detailing') {
-    schema.hasOfferCatalog = {
-      '@type': 'OfferCatalog',
-      name: 'Mobile Detailing Packages',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Basic Mobile Detailing',
-            description: 'Essential mobile car detailing with wash, vacuum, and basic interior cleaning'
-          },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'USD',
-            price: '225'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Premium Mobile Detailing',
-            description: 'Comprehensive mobile detailing with interior deep clean, exterior wash, wax, and tire shine'
-          },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'USD',
-            price: '375'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Luxury Mobile Detailing',
-            description: 'Ultimate mobile detailing with paint correction and premium protection'
-          },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'USD',
-            price: '599'
-          }
-        }
-      ]
-    };
+    // Real price list, shared with the business schema (src/data/pricing.ts).
+    schema.hasOfferCatalog = generateServiceOfferCatalog();
   }
 
   return schema;

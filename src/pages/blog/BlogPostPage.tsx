@@ -78,9 +78,12 @@ export const BlogPostPage = () => {
   };
 
   // Get related posts from manual mapping first, then fall back to category-based
+  // The manual map can name posts that were later retired (301'd); fall back to
+  // same-category posts when none of the mapped ones still exist.
   const relatedPostSlugs = getRelatedPosts(post.slug);
-  const relatedPosts = relatedPostSlugs.length > 0
-    ? blogPosts.filter(p => relatedPostSlugs.includes(p.slug)).slice(0, 4)
+  const mappedRelated = blogPosts.filter(p => relatedPostSlugs.includes(p.slug)).slice(0, 4);
+  const relatedPosts = mappedRelated.length > 0
+    ? mappedRelated
     : blogPosts.filter(p => p.category === post.category && p.slug !== post.slug).slice(0, 3);
 
   return (

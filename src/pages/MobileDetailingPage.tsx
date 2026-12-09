@@ -18,7 +18,7 @@ const MobileDetailingPage: React.FC = () => {
   const productSchema = generateProductSchema({
     name: "Mobile Auto Detailing Service",
     description: "Professional mobile car detailing at your location. Detailing car near me service in Columbia SC. We bring all equipment, water, and power to your home, office, or preferred location.",
-    price: "175",
+    price: "225",
     features: [
       "Mobile detailing service",
       "On-location car detailing",

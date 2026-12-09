@@ -3,6 +3,8 @@
  * Includes: certifications, skills, awards, reviews, payment methods, hours, keywords, etc.
  */
 
+import { generateServiceOfferCatalog } from '../../data/pricing';
+
 const baseUrl = 'https://mikahsmobiledetailingsc.com';
 
 export interface EnhancedLocalBusinessSchemaOptions {
@@ -45,12 +47,6 @@ export const generateAutoDetailingSchema = () => {
       { '@type': 'City', name: 'West Columbia, SC' },
       { '@type': 'City', name: 'Cayce, SC' }
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5.0',
-      reviewCount: '31',
-      bestRating: '5'
-    },
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -322,44 +318,8 @@ export const generateEnhancedLocalBusinessSchema = (
     }
   };
 
-  // Add Aggregate Rating (31 total reviews, 5.0 average stars)
-  if (includeReviews) {
-    schema.aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: '5.0',
-      bestRating: '5',
-      worstRating: '1',
-      ratingCount: '31',
-      reviewCount: '31'
-    };
-    // Individual review items — real, verified Google reviews (see src/data/reviews.ts)
-    schema.review = [
-      {
-        '@type': 'Review',
-        author: { '@type': 'Person', name: 'William Warren' },
-        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-        datePublished: '2024-08-15',
-        reviewBody:
-          "Mikah came and did a full detail on my RV. This thing is 36ft and hasn't been cleaned properly in years. He does a tremendous job."
-      },
-      {
-        '@type': 'Review',
-        author: { '@type': 'Person', name: 'Deborah Autry' },
-        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-        datePublished: '2024-09-22',
-        reviewBody:
-          'They did an exceptional job on our vehicle! Besides needing a good cleaning, we had a ton of dog hair! They surpassed my expectations on that alone! Very pleased!'
-      },
-      {
-        '@type': 'Review',
-        author: { '@type': 'Person', name: 'Sarah Mitchell' },
-        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-        datePublished: '2024-09-30',
-        reviewBody:
-          'Outstanding mobile detailing service! My car looks brand new. The ceramic coating is incredible and water just beads right off. Highly recommend!'
-      }
-    ];
-  }
+  // No aggregateRating/review here: self-serving ratings on our own
+  // LocalBusiness are ignored by Google and caused 'multiple aggregate ratings' errors.
 
   // Add Award
   if (includeAwards) {
@@ -387,7 +347,6 @@ export const generateEnhancedLocalBusinessSchema = (
       'PayPal',
       'Zelle',
       'Cash App',
-      'Cryptocurrency',
       'Visa',
       'Mastercard',
       'American Express',
@@ -397,207 +356,9 @@ export const generateEnhancedLocalBusinessSchema = (
     schema.currenciesAccepted = 'USD';
   }
 
-  // Add Mobile Detailing Services (Primary Focus)
+  // Real price list (src/data/pricing.ts). No Product nodes: we sell services.
   if (includeServices) {
-    schema.hasOfferCatalog = {
-      '@type': 'OfferCatalog',
-      name: 'Mobile Auto Detailing Services',
-      description: 'Professional mobile car detailing services brought to your location',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          '@id': `${baseUrl}/services/mobile-detailing`,
-          itemOffered: {
-            '@type': 'Service',
-            '@id': `${baseUrl}/services/mobile-detailing#service`,
-            name: 'Mobile Car Detailing Services',
-            description: 'Complete mobile car detailing service brought to your location. Interior and exterior detailing, vacuuming, cleaning, and protection.',
-            serviceType: 'MobileDetailingService',
-            provider: { '@id': `${baseUrl}/#business` },
-            areaServed: ['Columbia SC', 'Lexington SC', 'Irmo SC', 'Cayce SC'],
-            url: `${baseUrl}/services/mobile-detailing`
-          },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'USD',
-            price: '150-350'
-          }
-        },
-        {
-          '@type': 'Offer',
-          '@id': `${baseUrl}/services/interior-detailing`,
-          itemOffered: {
-            '@type': 'Service',
-            '@id': `${baseUrl}/services/interior-detailing#service`,
-            name: 'Car Interior Detailing',
-            description: 'Professional interior car detailing: deep cleaning, vacuuming, upholstery cleaning, leather conditioning, dashboard cleaning, and odor removal.',
-            serviceType: 'InteriorDetailingService',
-            provider: { '@id': `${baseUrl}/#business` },
-            areaServed: ['Columbia SC', 'Lexington SC', 'Irmo SC', 'Cayce SC'],
-            url: `${baseUrl}/services/interior-detailing`
-          },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'USD',
-            price: '100-200'
-          }
-        },
-        {
-          '@type': 'Offer',
-          '@id': `${baseUrl}/services/exterior-detailing`,
-          itemOffered: {
-            '@type': 'Service',
-            '@id': `${baseUrl}/services/exterior-detailing#service`,
-            name: 'Exterior Auto Detailing',
-            description: 'Professional exterior auto detailing: washing, clay bar treatment, polishing, waxing, tire cleaning, and paint protection.',
-            serviceType: 'ExteriorDetailingService',
-            provider: { '@id': `${baseUrl}/#business` },
-            areaServed: ['Columbia SC', 'Lexington SC', 'Irmo SC', 'Cayce SC'],
-            url: `${baseUrl}/services/exterior-detailing`
-          },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'USD',
-            price: '120-250'
-          }
-        },
-        {
-          '@type': 'Offer',
-          '@id': `${baseUrl}/services/full-detail`,
-          itemOffered: {
-            '@type': 'Service',
-            '@id': `${baseUrl}/services/full-detail#service`,
-            name: 'Full Service Automotive Detailing',
-            description: 'Complete automotive detailing package: full interior and exterior detailing, paint correction, waxing, and protection. Our most comprehensive mobile detailing service.',
-            serviceType: 'FullDetailService',
-            provider: { '@id': `${baseUrl}/#business` },
-            areaServed: ['Columbia SC', 'Lexington SC', 'Irmo SC', 'Cayce SC'],
-            url: `${baseUrl}/services/full-detail`
-          },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'USD',
-            price: '250-450'
-          }
-        },
-        {
-          '@type': 'Offer',
-          '@id': `${baseUrl}/services/mobile-detailing-packages`,
-          itemOffered: {
-            '@type': 'Service',
-            '@id': `${baseUrl}/services/mobile-detailing-packages#service`,
-            name: 'Mobile Detailing Pricing Packages',
-            description: 'Flexible mobile car detailing packages to fit your budget. Basic, premium, and luxury mobile detailing options available.',
-            serviceType: 'MobileDetailingPackages',
-            provider: { '@id': `${baseUrl}/#business` },
-            areaServed: ['Columbia SC', 'Lexington SC', 'Irmo SC', 'Cayce SC']
-          }
-        },
-        // Secondary Services (Ceramic Coating & Paint Correction)
-        {
-          '@type': 'Offer',
-          '@id': `${baseUrl}/services/ceramic-coating`,
-          itemOffered: {
-            '@type': 'Service',
-            '@id': `${baseUrl}/services/ceramic-coating#service`,
-            name: 'Ceramic Coating Application',
-            description: 'Professional ceramic coating application for long-lasting paint protection and enhanced shine.',
-            serviceType: 'CeramicCoatingService',
-            provider: { '@id': `${baseUrl}/#business` },
-            areaServed: ['Columbia SC', 'Lexington SC', 'Irmo SC', 'Cayce SC'],
-            url: `${baseUrl}/services/ceramic-coating`
-          },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'USD',
-            price: '800-1500'
-          }
-        },
-        {
-          '@type': 'Offer',
-          '@id': `${baseUrl}/services/paint-correction`,
-          itemOffered: {
-            '@type': 'Service',
-            '@id': `${baseUrl}/services/paint-correction#service`,
-            name: 'Paint Correction Services',
-            description: 'Multi-stage paint correction to remove swirl marks, scratches, and oxidation.',
-            serviceType: 'PaintCorrectionService',
-            provider: { '@id': `${baseUrl}/#business` },
-            areaServed: ['Columbia SC', 'Lexington SC', 'Irmo SC', 'Cayce SC'],
-            url: `${baseUrl}/services/paint-correction`
-          },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'USD',
-            price: '400-800'
-          }
-        }
-      ]
-    };
-
-    // Add Product Schema for Detailing Packages
-    schema.hasProduct = [
-      {
-        '@type': 'Product',
-        '@id': `${baseUrl}/products/basic-mobile-detail`,
-        name: 'Basic Mobile Detailing Package',
-        description: 'Essential mobile car detailing service including wash, vacuum, and basic interior cleaning.',
-        image: `${baseUrl}/exterior1.jpg`,
-        category: 'Mobile Car Detailing',
-        brand: {
-          '@type': 'Brand',
-          name: "Mikah's Auto Detailing"
-        },
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'USD',
-          price: '150',
-          availability: 'https://schema.org/InStock',
-          url: `${baseUrl}/book`,
-          seller: { '@id': `${baseUrl}/#business` }
-        }
-      },
-      {
-        '@type': 'Product',
-        '@id': `${baseUrl}/products/premium-mobile-detail`,
-        name: 'Premium Mobile Detailing Package',
-        description: 'Comprehensive mobile auto detailing with interior deep clean, exterior wash, wax, and tire shine.',
-        image: `${baseUrl}/mclarens.jpg`,
-        category: 'Mobile Car Detailing',
-        brand: {
-          '@type': 'Brand',
-          name: "Mikah's Auto Detailing"
-        },
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'USD',
-          price: '250',
-          availability: 'https://schema.org/InStock',
-          url: `${baseUrl}/book`,
-          seller: { '@id': `${baseUrl}/#business` }
-        }
-      },
-      {
-        '@type': 'Product',
-        '@id': `${baseUrl}/products/luxury-mobile-detail`,
-        name: 'Luxury Mobile Detailing Package',
-        description: 'Ultimate mobile car detailing experience with paint correction, ceramic coating prep, and premium protection.',
-        image: `${baseUrl}/mclarens.jpg`,
-        category: 'Mobile Car Detailing',
-        brand: {
-          '@type': 'Brand',
-          name: "Mikah's Auto Detailing"
-        },
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'USD',
-          price: '350',
-          availability: 'https://schema.org/InStock',
-          url: `${baseUrl}/book`,
-          seller: { '@id': `${baseUrl}/#business` }
-        }
-      }
-    ];
+    schema.hasOfferCatalog = generateServiceOfferCatalog();
   }
 
   // Add SEO Keywords

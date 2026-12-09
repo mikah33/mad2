@@ -5,8 +5,8 @@
  */
 
 import { generateEnhancedLocalBusinessSchema } from './EnhancedLocalBusinessSchema';
+import { cleanSchemas } from './cleanSchema';
 import { generateMobileDetailingServiceSchema, generateMobileDetailingFAQSchema } from './MobileDetailingServiceSchema';
-import { generateMobileDetailingProductSchemas, generateMobileDetailingPackageListSchema } from './MobileDetailingProductSchema';
 import { generateAutomotiveOrganizationSchema } from './AutomotiveBusinessSchema';
 
 const baseUrl = 'https://mikahsmobiledetailingsc.com';
@@ -14,7 +14,6 @@ const baseUrl = 'https://mikahsmobiledetailingsc.com';
 export interface MobileDetailingMasterSchemaOptions {
   pageType?: 'homepage' | 'service' | 'location' | 'faq' | 'gallery' | 'contact';
   serviceType?: 'mobile-detailing' | 'interior-detailing' | 'exterior-detailing' | 'full-detail';
-  includeProducts?: boolean;
   includeServices?: boolean;
   includeFAQ?: boolean;
   includeReviews?: boolean;
@@ -32,7 +31,6 @@ export const generateMobileDetailingMasterSchema = (
   const {
     pageType = 'homepage',
     serviceType = 'mobile-detailing',
-    includeProducts = true,
     includeServices = true,
     includeFAQ = false,
     includeReviews = true,
@@ -72,18 +70,6 @@ export const generateMobileDetailingMasterSchema = (
   }
 
   // 5. Product Schemas (if requested)
-  if (includeProducts) {
-    const productSchemas = generateMobileDetailingProductSchemas({
-      includeReviews,
-      includeDelivery: true,
-      includeWarranty: true
-    });
-    schemas.push(...productSchemas);
-
-    // Product List Schema
-    const packageListSchema = generateMobileDetailingPackageListSchema();
-    schemas.push(packageListSchema);
-  }
 
   // 6. FAQ Schema (if requested)
   if (includeFAQ) {
@@ -202,7 +188,9 @@ export const generateMobileDetailingMasterSchema = (
 /**
  * Generate schema script tag for HTML injection
  */
-export const generateSchemaScript = (schemas: any[]) => {
+export const generateSchemaScript = (rawSchemas: any[]) => {
+  const schemas = cleanSchemas(rawSchemas);
+  if (schemas.length === 0) return '';
   if (schemas.length === 1) {
     return `<script type="application/ld+json">
 ${JSON.stringify(schemas[0], null, 2)}
@@ -223,7 +211,6 @@ export const generatePageTypeSchema = (pageType: string, serviceType?: string, p
     serviceType: serviceType as any,
     // Products off: 19 Product entities (each with its own seller LocalBusiness)
     // tripled page weight; the Service schema's OfferCatalog already carries pricing.
-    includeProducts: false,
     includeServices: true,
     includeFAQ: pageType === 'faq',
     includeReviews: true,

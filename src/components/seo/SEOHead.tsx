@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { getDefaultOGImage } from '../../data/images';
+import { cleanSchemas } from './cleanSchema';
 
 interface SEOHeadProps {
   title: string;
@@ -111,21 +112,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       {author && <meta name="author" content={author} />}
 
       {/* Schema.org structured data */}
-      {schema && (
-        <>
-          {Array.isArray(schema) ? (
-            schema.map((schemaItem, index) => (
-              <script key={`schema-${index}`} type="application/ld+json">
-                {JSON.stringify(schemaItem)}
-              </script>
-            ))
-          ) : (
-            <script type="application/ld+json">
-              {JSON.stringify(schema)}
-            </script>
-          )}
-        </>
-      )}
+      {schema &&
+        cleanSchemas(Array.isArray(schema) ? schema : [schema]).map((schemaItem, index) => (
+          <script key={`schema-${index}`} type="application/ld+json">
+            {JSON.stringify(schemaItem)}
+          </script>
+        ))}
     </Helmet>
   );
 };
