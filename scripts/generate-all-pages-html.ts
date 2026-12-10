@@ -85,7 +85,7 @@ interface PrerenderRoute {
 
 const routes: PrerenderRoute[] = [
   // Homepage
-  { path: '', title: "Mobile Car Detailing Columbia SC | Mikah's Auto Detailing", description: '5.0-star mobile auto detailing in Columbia, Lexington & Irmo SC. We come to you - full interior + exterior resets $375, then $225 maintenance details every 90 days. Call (803) 667-8731.' },
+  { path: '', title: "Car Detailing Near Me — Columbia SC | From $100 | 5.0★ | We Come to You", description: 'Car detailing near me in Columbia SC — we come to your driveway or office! Exterior from $100, Basic Detail $225, Full Reset $375. 5.0★ rated mobile service. Book now or call (803) 667-8731.' },
 
   // Service pages
   { path: 'services', title: 'Auto Detailing Services | Columbia SC', description: 'Mobile detailing services in Columbia SC: Level 2 Full Reset $375, interior from $350, exterior from $150, ceramic coating from $850. 5.0-star - we come to you.' },
@@ -95,7 +95,7 @@ const routes: PrerenderRoute[] = [
   { path: 'services/paint-correction', title: 'Paint Correction From $599 | Columbia SC', description: 'Paint correction from $599 in Columbia SC - 1-step & 2-step swirl and scratch removal that restores gloss. 5.0-star mobile service. Free quote: (803) 667-8731.' },
   { path: 'services/full-detail', title: 'Full Detail Package $225 Flat | Columbia SC', description: 'Full detail package - $225 flat in Columbia & Lexington SC. Complete interior + exterior with wax protection. 5.0-star mobile detailing, we come to you.' },
   { path: 'services/mobile-detailing', title: 'Mobile Auto Detailing | Columbia SC', description: '5.0-star mobile detailing at your home or office in Columbia, Lexington & Irmo SC. Full resets $375, then $225 maintenance every 90 days. Same-day available.' },
-  { path: 'services/odor-stain-removal', title: 'Car Odor & Stain Removal From $250 | Columbia SC', description: 'Car odor removal from $250 in Columbia & Lexington SC - enzymatic + ozone treatment for pet odor and smoke smell. Deep-clean rescues $650. (803) 667-8731.' },
+  { path: 'services/odor-stain-removal', title: 'Car Odor Removal Near Me — Columbia SC | From $250 | We Come to You', description: 'Car odor removal near me in Columbia & Lexington SC — we come to you! Professional enzymatic + ozone treatment for pet odor, smoke smell & mildew. From $250. Deep-clean rescue $650. (803) 667-8731.' },
 
   // Location pages
   // Lexington + West Columbia titles lead with "Mobile … We Come to You": the
