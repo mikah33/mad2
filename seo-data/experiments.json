@@ -14,35 +14,57 @@
   "experiments": [
     {
       "id": "exp-2026-07-21-homepage-ctr",
-      "started": null,
-      "change": "PLANNED: homepage title/meta rewrite targeting 'car detailing near me' CTR (currently pos 7.1, 189 impr/28d, 1.06% CTR)",
-      "hypothesis": "Homepage is in striking distance (pos 7) for the highest-volume local term (880/mo); a benefit-led title (price anchor + 'We Come to You' + 5.0 stars) should lift CTR toward 3-5%",
-      "target_queries": ["car detailing near me", "auto detailing near me", "detailing near me"],
+      "started": "2026-12-14",
+      "change": "Homepage title rewrite: 'Mobile Car Detailing Columbia SC | We Come to You — Mikah's Auto Detailing'. Description now leads with 'We come to you!' price anchor ($225 full, $200 interior, $100 exterior). Updated in both HomePage.tsx and generate-all-pages-html.ts.",
+      "hypothesis": "Homepage is in striking distance (pos 7-8) for the highest-volume local term (880/mo); a benefit-led title (price anchor + 'We Come to You' + 5.0 stars) should lift CTR toward 3-5%",
+      "target_queries": ["car detailing near me", "auto detailing near me", "detailing near me", "mobile car detailing near me"],
       "target_pages": ["https://mikahsmobiledetailingsc.com/"],
-      "baseline": "28d: clicks 21, impr 1983, ctr 1.06%, pos 13.0 (homepage overall)",
-      "review_after": null,
+      "baseline": "7d (Dec 5-11): homepage 53 impr, 0 clicks, 0% CTR, pos 28.8 overall; 'car detailing near me' query: 7 impr, 1 click, 14% CTR, pos 8.1",
+      "review_after": "2026-12-28",
       "status": "open"
     },
     {
       "id": "exp-2026-07-21-pricing-blog-zero-ctr",
       "started": null,
-      "change": "PLANNED: fix /blog/car-detailing-prices-value-breakdown/ - 2,011 impressions, 0 clicks, pos 45. Retitle to match actual queries, add price table near top, internal-link from /pricing",
-      "hypothesis": "Page has huge impression volume with zero clicks; better title/meta + on-page price answers should convert impressions to clicks and lift position",
+      "change": "PLANNED: fix /blog/car-detailing-prices-value-breakdown/ - 183 impressions/7d, 3 clicks, pos 62. Retitle to match actual queries, add price table near top, internal-link from /pricing",
+      "hypothesis": "Page has high impression volume; better title/meta + on-page price answers should convert impressions to clicks and lift position",
       "target_queries": ["car detailing prices", "auto detailing cost", "how much does car detailing cost"],
       "target_pages": ["https://mikahsmobiledetailingsc.com/blog/car-detailing-prices-value-breakdown/"],
-      "baseline": "28d: clicks 0, impr 2011, ctr 0%, pos 45.4",
+      "baseline": "7d (Dec 5-11): 183 impr, 3 clicks, 1.6% CTR, pos 62.2",
       "review_after": null,
       "status": "open"
     },
     {
       "id": "exp-2026-07-21-pricing-slash-consolidation",
       "started": null,
-      "change": "PLANNED: /pricing vs /pricing/ both receiving impressions (2,743 + 1,270 per 28d) - verify canonical + redirect so only trailing-slash version is indexed",
+      "change": "PLANNED: /pricing vs /pricing/ canonical verification. Current 7d data shows only /pricing/ receiving 1 click (144 impr, pos 56.9) — the split may already be resolved by prior canonical fix.",
       "hypothesis": "Consolidating the split should merge ranking signals and lift the surviving URL's position",
       "target_queries": ["car detailing prices columbia sc", "auto detail price list"],
       "target_pages": ["https://mikahsmobiledetailingsc.com/pricing/"],
-      "baseline": "28d: /pricing/ 6 clicks/2743 impr/pos 17.4 ; /pricing 5 clicks/1270 impr/pos 24.3",
+      "baseline": "7d (Dec 5-11): /pricing/ 1 click, 144 impr, 0.7% CTR, pos 56.9. /pricing (no slash) not appearing in pages data — may already be consolidated.",
       "review_after": null,
+      "status": "open"
+    },
+    {
+      "id": "exp-2026-12-14-irmo-ctr",
+      "started": "2026-12-14",
+      "change": "Irmo location page title rewrite: 'Mobile Car Detailing Irmo SC | We Come to You | 5.0★ | Mikah's'. Description rewritten with price anchor and 'We Come to You' (matches Lexington pattern proven to lift CTR). Updated LocationIrmoPage.tsx (title, description, og/twitter) and generate-all-pages-html.ts.",
+      "hypothesis": "Irmo page ranks pos 12.9 with 21 impressions and 0 clicks — adding 'We Come to You' + price anchor matches the pattern that proved CTR on Lexington/West Columbia; expect CTR to lift from 0% to 2-5%",
+      "target_queries": ["car detailing irmo sc", "mobile detailing irmo sc", "auto detailing near me", "mobile car detailing near me"],
+      "target_pages": ["https://mikahsmobiledetailingsc.com/locations/irmo-sc/"],
+      "baseline": "7d (Dec 5-11): 21 impr, 0 clicks, 0% CTR, pos 12.9",
+      "review_after": "2026-12-28",
+      "status": "open"
+    },
+    {
+      "id": "exp-2026-12-14-blythewood-ctr",
+      "started": "2026-12-14",
+      "change": "Blythewood location page title rewrite: 'Mobile Car Detailing Blythewood SC | We Come to You | 5.0★ | Mikah's'. Description rewritten with price anchor. Updated LocationBlythewoodPage.tsx and generate-all-pages-html.ts.",
+      "hypothesis": "Blythewood page ranks pos 9.5 with 12 impressions and 0 clicks — near top 10 placement; 'We Come to You' + price anchor should convert impressions to clicks, targeting 3-5% CTR",
+      "target_queries": ["car detailing blythewood sc", "mobile detailing blythewood sc", "auto detailing near me"],
+      "target_pages": ["https://mikahsmobiledetailingsc.com/locations/blythewood-sc/"],
+      "baseline": "7d (Dec 5-11): 12 impr, 0 clicks, 0% CTR, pos 9.5",
+      "review_after": "2026-12-28",
       "status": "open"
     }
   ]
