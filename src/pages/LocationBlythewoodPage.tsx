@@ -125,8 +125,8 @@ export const LocationBlythewoodPage = () => {
   return (
     <>
       <SEOHead
-        title="Car Detailing Blythewood SC | Mobile Service | Mikah's Auto Detailing"
-        description="Blythewood's trusted mobile car detailing service. Full detail packages from $375. We come to your home or office. 5-star rated. Call (803) 667-8731!"
+        title="Mobile Car Detailing Blythewood SC | We Come to You | 5.0★ | Mikah's"
+        description="Mobile car detailing in Blythewood SC — we come to your home or office. 5.0★ rated. Full detail from $225, interior from $200, exterior from $100. Call (803) 667-8731!"
         keywords="car detailing blythewood sc, auto detailing blythewood, mobile detailing blythewood sc, luxury car detailing blythewood, killian auto detailing, ridgewood car care, longtown mobile detailing"
         canonical="https://mikahsmobiledetailingsc.com/locations/blythewood-sc/"
         schema={schemas}

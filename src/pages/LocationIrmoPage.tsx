@@ -181,12 +181,12 @@ export const LocationIrmoPage = () => {
   return (
     <>
       <SEOHead
-        title="Auto Detailing Services Irmo SC | Mobile Detailing | Mikah's"
-        description="Professional auto detailing services in Irmo, SC near Columbia. Mobile car detailing, ceramic coating, paint correction. 5-star rated. Call (803) 667-8731!"
+        title="Mobile Car Detailing Irmo SC | We Come to You | 5.0★ | Mikah's"
+        description="Mobile car detailing in Irmo SC — we come to your home or office. 5.0★ rated. Full detail from $225, interior from $200, exterior from $100. Call (803) 667-8731!"
         keywords={allKeywords.join(', ') + ', auto detailing services columbia sc'}
         canonical="https://mikahsmobiledetailingsc.com/locations/irmo-sc/"
-        ogDescription="Professional auto detailing services in Irmo, SC near Columbia. Mobile car detailing, ceramic coating, paint correction. 5-star rated. Call (803) 667-8731!"
-        twitterDescription="Professional auto detailing services in Irmo, SC near Columbia. Mobile car detailing, ceramic coating, paint correction. 5-star rated. Call (803) 667-8731!"
+        ogDescription="Mobile car detailing in Irmo SC — we come to your home or office. 5.0★ rated. Full detail from $225, interior from $200, exterior from $100. Call (803) 667-8731!"
+        twitterDescription="Mobile car detailing in Irmo SC — we come to your home or office. 5.0★ rated. Full detail from $225, interior from $200, exterior from $100. Call (803) 667-8731!"
         schema={schemas}
       />
 
