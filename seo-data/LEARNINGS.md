@@ -34,3 +34,21 @@ into `seo-data/keyword-planner.json`.
    or crawlers get homepage-clone HTML (prerender bug class, fixed 2026-07-04).
 9. Blog = national/informational "cost" queries; /pricing = local price list. Cross-link, never
    compete.
+
+## 2026-12-28 — Impressions collapsed; no experiments ever started; no source-safe fix available
+
+**Evidence:** 7d (Dec 19–25): 2 clicks, 374 impr, 0.53% CTR, pos 37.0. Prior week (Dec 12–18): 3 clicks, 1,375 impr, pos 52.6.
+Impressions trend since Oct: 1,513 → 1,783 → 1,536 → 1,181 → 837 → 796 → 710 → 1,375 → 374 (holiday week, but down ~75% vs
+Oct). Sitemap submitted count fell 119 → 85 (Dec 14) and GSC reports 0 indexed in every snapshot since at least Oct (likely API
+quirk, but verify in the GSC UI Pages report). Live site checks OK: sitemap 200 w/ 85 URLs, robots allows all, /pricing -> /pricing/ 301,
+no noindex. Homepage emits two canonicals (`https://mikahsmobiledetailingsc.com` from Helmet and `.../` static) — harmless-equivalent but fix in source.
+All 3 experiments in experiments.json are still PLANNED (started=null), so there is nothing to measure or resolve yet.
+Striking-distance pages (pos 4–20, 0 clicks, tiny volume): /blog/car-detailing-prices-value-breakdown/ (pos 10.6, 44 impr; query "car detailing cost" ranks pos 7.6
+but title says "Near Me"), /blog/best-auto-detailing-columbia-sc/ (pos 6.6, 31), /locations/irmo-sc/ (pos 7.4, 26), /services/full-detail/ (pos 7.9, 23).
+
+**Rules:**
+10. Page titles/meta for blog + services live in `src/data/blog.ts` / `.tsx` source, which the weekly agent may not edit. Title/meta
+    experiments therefore need a human (or an explicitly approved .ts change); don't fake an experiment by editing only the JSON copy.
+11. With <400 impr/wk, no per-page CTR result is statistically meaningful; judge experiments on 28-day windows, not WoW.
+12. Blog source says "from $150", live page says "from $125", published exterior price is "from $100" — reconcile prices before any price-anchored title.
+13. Do NOT open new experiments until the three planned ones are actually shipped (set started/review_after) — planned-but-unshipped entries block learning.
