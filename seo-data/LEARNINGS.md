@@ -34,3 +34,8 @@ into `seo-data/keyword-planner.json`.
    or crawlers get homepage-clone HTML (prerender bug class, fixed 2026-07-04).
 9. Blog = national/informational "cost" queries; /pricing = local price list. Cross-link, never
    compete.
+
+## 2026-12-21 — First live weekly run: data is thin, mostly pos 50+
+
+**Evidence:** 7d Dec 12–18: 3 clicks / 1,375 impr / 0.22% CTR / pos 52.6 vs Dec 5–11: 5 / 710 / 0.70% / 47.8. Impressions nearly doubled but almost all are new pos 70+ impressions on /locations/columbia-sc/ (606 impr, 0 clicks; queries "top rated/best/premium detailing near me"), so CTR/position dilution is expected, not a regression. Sitemap: 85 submitted, 0 indexed reported, 0 errors. Price blog (/blog/car-detailing-prices-value-breakdown/) improved pos 62→28 (3 clicks prior week → 0 now). All three experiments from 2026-07-21 are still "PLANNED" (started null) so none could be resolved; only /pricing/ (no non-slash variant now in GSC) looks consolidated.
+**Rule:** (1) Don't chase CTR on pages at pos >50 — a title can't fix ranking; only pos ≤20 pages get title tests. (2) Only 1 true striking-distance page this week (best-auto-detailing blog, pos 9) → one meta experiment, no new posts. (3) Page titles for non-blog pages live in scripts/generate-all-pages-html.ts, which the agent may only edit for page additions — human must approve title edits there. (4) Never use unpublished prices in meta (price blog meta says "from $150"; published exterior is from $100 — needs human review).
