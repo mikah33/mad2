@@ -2,7 +2,7 @@
 // (email notification + GHL upsert).
 const WEBHOOK_URL = 'https://us-central1-mikahs-auto-detailing-crm.cloudfunctions.net/madWebsiteForm';
 
-exports.handler = async (event, context) => {
+export const handler = async (event, context) => {
   // Enhanced CORS headers for all responses
   const corsHeaders = {
     'Access-Control-Allow-Origin': '*',
