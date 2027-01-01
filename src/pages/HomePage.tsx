@@ -300,13 +300,19 @@ export const HomePage = () => {
               <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm">
                 <a href="/locations/columbia-sc/" className="text-[#0077B6] hover:underline">Car Detailing Columbia SC</a>
                 <span>|</span>
-                <a href="/locations/lexington-sc" className="text-[#0077B6] hover:underline">Mobile Car Detailing Lexington SC</a>
+                <a href="/locations/lexington-sc/" className="text-[#0077B6] hover:underline">Mobile Car Detailing Lexington SC</a>
                 <span>|</span>
-                <a href="/locations/irmo-sc" className="text-[#0077B6] hover:underline">Irmo SC</a>
+                <a href="/locations/irmo-sc/" className="text-[#0077B6] hover:underline">Irmo SC</a>
                 <span>|</span>
-                <a href="/locations/west-columbia" className="text-[#0077B6] hover:underline">West Columbia SC</a>
+                <a href="/locations/west-columbia/" className="text-[#0077B6] hover:underline">West Columbia SC</a>
                 <span>|</span>
-                <a href="/locations/cayce-sc" className="text-[#0077B6] hover:underline">Cayce SC</a>
+                <a href="/locations/cayce-sc/" className="text-[#0077B6] hover:underline">Cayce SC</a>
+                <span>|</span>
+                <a href="/locations/chapin-sc/" className="text-[#0077B6] hover:underline">Chapin SC</a>
+                <span>|</span>
+                <a href="/locations/irmo-sc/ballentine-irmo-sc/" className="text-[#0077B6] hover:underline">Ballentine SC</a>
+                <span>|</span>
+                <a href="/locations/blythewood-sc/" className="text-[#0077B6] hover:underline">Blythewood SC</a>
               </div>
             </div>
 

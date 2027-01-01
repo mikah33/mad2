@@ -31,6 +31,7 @@ import {
   Landmark
 } from '../../data/neighborhoods';
 import BookingTimeline from '../../components/BookingTimeline';
+import { serviceCatalog, generateServiceOfferCatalog } from '../../data/pricing';
 
 // Icon mapping for landmark types
 const getLandmarkIcon = (type: Landmark['type']) => {
@@ -67,37 +68,6 @@ const getLandmarkColor = (type: Landmark['type']) => {
   return colorMap[type] || 'text-gray-600 bg-gray-50 border-gray-200';
 };
 
-// Services data
-const services = [
-  {
-    title: 'Basic Detail Package',
-    price: '$225',
-    duration: '2-3 hours',
-    description: 'Interior full wipe down, conditioner + UV protection, vacuum, disinfection, glass cleaned. Exterior wheels decontaminated, foam wash, protective wax, wheels & tires dressed.',
-    link: '/services/full-detail'
-  },
-  {
-    title: 'Factory Reset Package',
-    price: '$375',
-    duration: '3-4 hours',
-    description: 'Interior wipe down, conditioner + UV protection, vacuum + disinfection, light stain removal, shampoo & extraction, glass cleaned. Exterior foam wash, brake dust removal, protective wax, tires & rims dressed.',
-    link: '/services/full-detail'
-  },
-  {
-    title: 'Ceramic Coatings',
-    price: 'Quote',
-    duration: '1-2 days',
-    description: 'Professional-grade ceramic application with thorough wash and decontamination. Long-term paint protection with maximum durability and incredible shine.',
-    link: '/services/ceramic-coating'
-  },
-  {
-    title: 'Paint Corrections',
-    price: 'Quote',
-    duration: '4-8 hours',
-    description: 'Expert paint correction to remove swirl marks, light scratches, and oxidation. Single-stage or two-stage correction options.',
-    link: '/services/paint-correction'
-  }
-];
 
 export const NeighborhoodPage: React.FC = () => {
   const { neighborhoodSlug, citySlug } = useParams<{ neighborhoodSlug: string; citySlug?: string }>();
@@ -180,30 +150,9 @@ export const NeighborhoodPage: React.FC = () => {
       } : undefined,
       geoRadius: '5 miles'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: aggregateRating.ratingValue,
-      reviewCount: aggregateRating.reviewCount,
-      bestRating: 5,
-      worstRating: 1
-    },
     priceRange: '$$',
     paymentAccepted: 'Cash, Credit Card, Debit Card, Venmo, Zelle',
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Auto Detailing Services',
-      itemListElement: services.map((service, index) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: service.title,
-          description: service.description
-        },
-        price: service.price.replace('$', '').replace('/Month', ''),
-        priceCurrency: 'USD',
-        position: index + 1
-      }))
-    }
+    hasOfferCatalog: generateServiceOfferCatalog()
   };
 
   const schemas = [gmbSchema, localBusinessSchema, faqSchema, neighborhoodSchema];
@@ -398,37 +347,49 @@ export const NeighborhoodPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Services Section */}
+        {/* Services Section — compact price list; full descriptions live on /pricing/ and the service pages */}
         <section className="py-16 bg-white">
-          <div className="container mx-auto px-4 max-w-6xl">
+          <div className="container mx-auto px-4 max-w-4xl">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-              Detailing Services in {neighborhood.name}
+              {neighborhood.name} Detailing Prices
             </h2>
-            <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-              Professional car detailing at your {neighborhood.name} location. All prices include mobile service.
+            <p className="text-center text-gray-600 mb-10 max-w-2xl mx-auto">
+              Same prices in {neighborhood.name} as everywhere we work. The trip to your driveway is included.
             </p>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {services.map((service, i) => (
-                <Link
-                  key={i}
-                  to={service.link}
-                  className="bg-gray-50 rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-lg transition group"
-                >
-                  <h3 className="text-xl font-bold mb-3 group-hover:text-primary-700 transition">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-700 mb-4 text-sm">{service.description}</p>
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-200 mt-auto">
-                    <div>
-                      <div className="text-2xl font-bold text-primary-700">{service.price}</div>
-                      <div className="text-sm text-gray-500">{service.duration}</div>
-                    </div>
-                    <ArrowRight className="w-5 h-5 text-primary-700 group-hover:translate-x-2 transition" />
-                  </div>
-                </Link>
+            <ul className="divide-y divide-gray-200 border border-gray-200 rounded-xl bg-gray-50">
+              {serviceCatalog.map((service) => (
+                <li key={service.name}>
+                  <Link
+                    to={service.url.replace('https://mikahsmobiledetailingsc.com', '')}
+                    className="flex items-center justify-between px-5 py-4 hover:bg-white transition group"
+                  >
+                    <span className="font-semibold group-hover:text-primary-700">{service.name}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="text-lg font-bold text-primary-700">
+                        {service.from ? 'from ' : ''}${service.price}
+                      </span>
+                      <ArrowRight className="w-4 h-4 text-primary-700 group-hover:translate-x-1 transition" />
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
+
+            <p className="text-center text-gray-700 mt-8">
+              {neighborhood.name} is part of our{' '}
+              <Link to={`/locations/${neighborhood.citySlug}/`} className="text-primary-700 font-semibold hover:underline">
+                mobile detailing {neighborhood.city} SC
+              </Link>{' '}
+              service area. See how{' '}
+              <Link to="/services/mobile-detailing/" className="text-primary-700 font-semibold hover:underline">
+                at-home car detailing
+              </Link>{' '}
+              works, or compare every package on our{' '}
+              <Link to="/pricing/" className="text-primary-700 font-semibold hover:underline">
+                pricing page
+              </Link>.
+            </p>
           </div>
         </section>
 

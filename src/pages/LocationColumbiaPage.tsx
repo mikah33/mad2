@@ -239,7 +239,7 @@ export const LocationColumbiaPage = () => {
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl mb-6 md:mb-8 max-w-3xl mx-auto text-gray-100 px-4">
-              Columbia SC's #1 auto detailing service — mobile car detailing that comes to you. Interior & exterior detailing, ceramic coating & paint correction at your home or office, from downtown to Forest Acres. 5.0★ rated with 31 Google reviews. From $225.
+              Columbia SC's #1 auto detailing service — mobile car detailing that comes to you. Interior & exterior detailing, ceramic coating & paint correction at your home or office, from downtown to Forest Acres. 5.0★ rated with 31 Google reviews. From $125. See how <a href="/services/mobile-detailing/#at-home-detailing" className="underline text-primary-200 hover:text-white">at-home car detailing</a> works.
             </p>
 
             <p className="text-lg sm:text-xl md:text-2xl font-semibold mb-6 md:mb-8 text-primary-300">
@@ -323,7 +323,7 @@ export const LocationColumbiaPage = () => {
               {columbiaNeighborhoods.map((neighborhood) => (
                 <Link
                   key={neighborhood.slug}
-                  to={`/locations/columbia-sc/${neighborhood.slug}`}
+                  to={`/locations/columbia-sc/${neighborhood.slug}/`}
                   className="group bg-gray-50 rounded-xl p-6 hover:bg-primary-50 transition-all hover:shadow-lg border border-gray-100 hover:border-primary-200"
                 >
                   <div className="flex items-start gap-4">

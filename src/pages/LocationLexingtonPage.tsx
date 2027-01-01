@@ -250,7 +250,7 @@ export const LocationLexingtonPage = () => {
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl mb-6 md:mb-8 max-w-3xl mx-auto text-gray-100 px-4">
-              Lexington SC's #1 mobile detailing service. Professional mobile car detailing for interior, exterior, ceramic coating & paint correction — all at your location. Serving Lake Murray & all of Lexington County. 5.0★ rated with 31 Google reviews. From $225.
+              Lexington SC's #1 mobile detailing service. Professional mobile car detailing for interior, exterior, ceramic coating & paint correction — all at your location. Serving Lake Murray & all of Lexington County. 5.0★ rated with 31 Google reviews. From $125.
             </p>
 
             <p className="text-lg sm:text-xl md:text-2xl font-semibold mb-6 md:mb-8 text-primary-300">
@@ -361,7 +361,7 @@ export const LocationLexingtonPage = () => {
               {lexingtonNeighborhoods.map((neighborhood) => (
                 <Link
                   key={neighborhood.slug}
-                  to={`/locations/lexington-sc/${neighborhood.slug}`}
+                  to={`/locations/lexington-sc/${neighborhood.slug}/`}
                   className="group bg-gray-50 rounded-xl p-6 hover:bg-primary-50 hover:shadow-lg transition border border-gray-200 hover:border-primary-300"
                 >
                   <div className="flex items-start justify-between mb-3">

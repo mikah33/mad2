@@ -95,7 +95,7 @@ const routes: PrerenderRoute[] = [
   { path: 'services/ceramic-coating', title: 'Ceramic Coating From $850 | Columbia SC', description: 'Professional ceramic coating from $850 in Columbia SC with 2-5 year protection. Paint correction prep included. 5.0-star rated mobile installer.' },
   { path: 'services/paint-correction', title: 'Paint Correction From $599 | Columbia SC', description: 'Paint correction from $599 in Columbia SC - 1-step & 2-step swirl and scratch removal that restores gloss. 5.0-star mobile service. Free quote: (803) 667-8731.' },
   { path: 'services/full-detail', title: 'Full Detail Package $225 Flat | Columbia SC', description: 'Full detail package - $225 flat in Columbia & Lexington SC. Complete interior + exterior with wax protection. 5.0-star mobile detailing, we come to you.' },
-  { path: 'services/mobile-detailing', title: 'Mobile Auto Detailing | Columbia SC', description: '5.0-star mobile detailing at your home or office in Columbia, Lexington & Irmo SC. Details from $125, full interior + exterior $225. Same-day available.' },
+  { path: 'services/mobile-detailing', title: "At-Home Mobile Detailing Near Me | Columbia & Lexington SC", description: 'At-home car detailing in Columbia & Lexington SC: we come to your driveway with our own water and power. Details from $125, full detail $225. (803) 667-8731.' },
   { path: 'services/odor-stain-removal', title: 'Car Odor & Stain Removal From $250 | Columbia SC', description: 'Car odor & stain removal from $250 in Columbia & Lexington SC. Pet odor, smoke smell, spills - $400 with full interior steam & shampoo. (803) 667-8731.' },
 
   // Location pages
@@ -297,6 +297,14 @@ routes.forEach(route => {
   // Per-page crawler-readable body content. MUST mirror the visible React page
   // content for that route — do not add content here that users cannot see.
   const pageBodies: Record<string, string> = {
+    'services/mobile-detailing': `
+      <h2>At-Home Car Detailing: We Come to Your Driveway</h2>
+      <p>At-home detailing means the whole detail happens where your car already sits: your driveway, your garage, or the street in front of your house. You don't drive anywhere, wait in a lobby, or arrange a ride. We pull up with our own water tank, generator, and equipment, and you get your day back.</p>
+      <h3>What we need from you</h3>
+      <ul><li>A spot with room to walk around the vehicle</li><li>Access to the car (keys, or leave it unlocked)</li><li>That's it. No hose, no outlet, no need to be home</li></ul>
+      <h3>How long it takes at your home</h3>
+      <ul><li><a href="/services/exterior-detailing/">Exterior detail</a>: from $125</li><li><a href="/services/full-detail/">Basic Detail</a> (inside and out): $225, about 2–3 hours</li><li><a href="/services/full-detail/">Factory Reset</a> deep clean: $375, about 3–4 hours</li></ul>
+      <p>We do at-home details in every neighborhood around Columbia, plus <a href="/locations/lexington-sc/">Lexington</a>, <a href="/locations/irmo-sc/">Irmo</a>, <a href="/locations/irmo-sc/ballentine-irmo-sc/">Ballentine</a>, <a href="/locations/chapin-sc/">Chapin</a>, <a href="/locations/west-columbia/">West Columbia</a> and <a href="/locations/cayce-sc/">Cayce</a>. Full price list on the <a href="/pricing/">pricing page</a>.</p>`,
     'services/ceramic-coating': `
       <h2>Mobile Ceramic Coating — We Come to You</h2>
       <p>Almost every ceramic installer in Columbia is a fixed shop. You drive across town, leave the car for a few days, and arrange a ride home. We work differently: we bring the equipment, the water, the power, and the lighting to your driveway or your office parking lot.</p>
@@ -319,7 +327,20 @@ routes.forEach(route => {
       <p><strong>Can I wash my car after ceramic coating?</strong> Wait 7 days before the first wash to allow complete curing, then wash normally with a pH-neutral soap.</p>
       <p><strong>Do you come to my location?</strong> Yes — we are mobile and bring all equipment needed for professional installation.</p>`,
   };
-  const pageBody = pageBodies[routePath] || '';
+  // Neighborhood pages: mirror the page's own visible, per-neighborhood copy
+  // (description, landmarks, FAQs) so each one reads as distinct to crawlers.
+  const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const hood = neighborhoods.find((n: any) => routePath === `locations/${n.citySlug}/${n.slug}`);
+  const hoodBody = hood ? `
+      <h2>Auto Detailing in ${esc(hood.name)}</h2>
+      <p>${esc(hood.description)}</p>
+      <p>${esc(hood.serviceNotes)}</p>
+      <h2>${esc(hood.name)} Landmarks &amp; Service Areas</h2>
+      <ul>${hood.landmarks.map((l: any) => `<li><strong>${esc(l.name)}</strong> — ${esc(l.description)}</li>`).join('')}</ul>
+      <h2>${esc(hood.name)} Detailing FAQ</h2>
+      ${hood.faqs.map((f: any) => `<p><strong>${esc(f.question)}</strong> ${esc(f.answer)}</p>`).join('\n      ')}
+      <p>${esc(hood.name)} is part of our <a href="/locations/${hood.citySlug}/">mobile detailing ${esc(hood.city)} SC</a> service area. See how <a href="/services/mobile-detailing/">at-home car detailing</a> works, or compare packages on our <a href="/pricing/">pricing page</a>.</p>` : '';
+  const pageBody = (pageBodies[routePath] || '') + hoodBody;
 
   const pricingTable = routePath === 'pricing' ? `
       <h2>How Much Does Car Detailing Cost in 2026?</h2>
