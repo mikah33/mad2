@@ -7,6 +7,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { cleanSchemas } from '../src/components/seo/cleanSchema.js';
 
 // Get __dirname equivalent in ES modules
 const __filename = fileURLToPath(import.meta.url);
@@ -70,7 +71,7 @@ blogPosts.forEach((post) => {
   }
 
   // Create schema script tags
-  const schemaScripts = schemas
+  const schemaScripts = cleanSchemas(schemas)
     .map((schema) => {
       return `    <script type="application/ld+json">
     ${JSON.stringify(schema, null, 2)}

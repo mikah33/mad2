@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MapPin, Star, Phone, Clock, ChevronRight, Navigation, CheckCircle, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { cleanSchema } from './seo/cleanSchema';
 
 interface ServiceArea {
   city: string;
@@ -384,7 +385,7 @@ export const LocalMapPack = () => {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: JSON.stringify(cleanSchema({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
               "@id": "https://mikahsmobiledetailingsc.com/#business",
@@ -403,7 +404,7 @@ export const LocalMapPack = () => {
                 "name": area.city,
                 "containedInPlace": { "@type": "State", "name": "South Carolina" }
               }))
-            })
+            }))
           }}
         />
       </div>

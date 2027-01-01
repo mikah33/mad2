@@ -34,3 +34,13 @@ into `seo-data/keyword-planner.json`.
    or crawlers get homepage-clone HTML (prerender bug class, fixed 2026-07-04).
 9. Blog = national/informational "cost" queries; /pricing = local price list. Cross-link, never
    compete.
+
+## 2027-01-01 — Phase 2: keep every neighborhood page, de-template it instead
+
+**Evidence:** Owner confirmed they work every neighborhood around Columbia plus Lexington, Irmo, Ballentine and Chapin, so the audit's "noindex the rest" option is off the table. The repeated part of neighborhood pages was the hardcoded 4-card services block (same ~90 words on all 30 pages); crawler HTML carried only title + meta (~140 words). The remaining ~40% shared text in crawler HTML is the sitewide price/service-area block the prerender adds to every page, not neighborhood boilerplate.
+
+**Rules:**
+1. Do not noindex or delete neighborhood pages; improve them with per-neighborhood content.
+2. Neighborhood prices come from `src/data/pricing.ts` only; never hardcode prices or "Quote" in templates or schema.
+3. "At home" demand belongs to `/services/mobile-detailing/#at-home-detailing`; link to it, don't build a competing page.
+4. Phase 1 (`seo/phase-1-consolidation`) was deployed without being merged to `main`; check branch state before any deploy from `main`.

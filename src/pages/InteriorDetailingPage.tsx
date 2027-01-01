@@ -2,7 +2,6 @@ import React from 'react';
 import { Star, CheckCircle, Clock, DollarSign, Phone, ChevronRight } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
-import MaintenancePitch from '../components/MaintenancePitch';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEOHead } from '../components/seo/SEOHead';
 import { generateProductSchema } from '../components/seo/StructuredData';
@@ -21,11 +20,10 @@ const InteriorDetailingPage: React.FC = () => {
   const productSchema = generateProductSchema({
     name: "Interior Car Detailing Service",
     description: "Professional interior car detailing services in Columbia SC. Deep cleaning, stain removal, odor elimination, leather conditioning, and fabric protection for all vehicle types.",
-    price: "350",
+    price: "200",
     features: [
       "Complete vacuum service",
       "Professional steam cleaning",
-      "Upholstery & carpet shampoo and extraction",
       "Stain removal",
       "Leather cleaning and conditioning",
       "Dashboard and console detail",
@@ -120,7 +118,7 @@ const InteriorDetailingPage: React.FC = () => {
       "@type": "Offer",
       "priceSpecification": {
         "@type": "PriceSpecification",
-        "minPrice": "350",
+        "minPrice": "200",
         "priceCurrency": "USD"
       }
     }
@@ -131,7 +129,7 @@ const InteriorDetailingPage: React.FC = () => {
   const faqs = [
     {
       question: "How long does interior detailing take?",
-      answer: "Professional interior detailing typically takes 2.5 hours depending on vehicle size and condition. Heavily soiled vehicles or those requiring pet hair removal may take additional time."
+      answer: "Professional interior detailing typically takes 2-3 hours depending on vehicle size and condition. Heavily soiled vehicles or those requiring pet hair removal may take additional time."
     },
     {
       question: "Can you remove pet hair and odors?",
@@ -139,7 +137,7 @@ const InteriorDetailingPage: React.FC = () => {
     },
     {
       question: "What's included in interior detailing?",
-      answer: "Our interior detailing includes complete vacuum, a full deep clean — steam cleaning plus shampoo & extraction of upholstery and carpets — stain removal, leather conditioning, dashboard and console cleaning, window cleaning, odor elimination, and UV protectant application on all surfaces."
+      answer: "Our interior detailing includes complete vacuum, steam cleaning, stain removal, leather conditioning, dashboard and console cleaning, window cleaning, odor elimination, and UV protectant application on all surfaces."
     },
     {
       question: "Can you remove smoke smell?",
@@ -155,7 +153,7 @@ const InteriorDetailingPage: React.FC = () => {
     },
     {
       question: "How often should I get interior detailing?",
-      answer: "Interior Only is $350 for a first visit, or $175 for the same vehicle after a verified completed interior or full detail when booked by day 90 and serviced by day 97. Interior-only service does not qualify for the $225 full interior-and-exterior Maintenance rate. Families with children or pets get the most out of staying on that 90-day cycle."
+      answer: "We recommend interior detailing every 3-4 months for regular maintenance. Families with children or pets may benefit from more frequent detailing every 2-3 months."
     },
     {
       question: "Can you remove stains from seats?",
@@ -166,8 +164,8 @@ const InteriorDetailingPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Interior Detailing Columbia SC | Auto Detailing Services | First visit $350"
-        description="Professional auto detailing services in Columbia, SC. Interior deep cleaning, stain removal, leather conditioning, odor elimination. First visit $350; $175 same-vehicle return booked by day 90, serviced by day 97 after verified completed interior or full detailing. About 2.5 hours. Mobile service. 5-star rated. Call (803) 667-8731!"
+        title="Interior Detailing Columbia SC | Auto Detailing Services | From $200"
+        description="Professional auto detailing services in Columbia, SC. Interior deep cleaning, stain removal, leather conditioning, odor elimination. Mobile service. 5-star rated. Call (803) 667-8731!"
         keywords="auto detailing services columbia sc, car interior detailing, interior detailing columbia sc, auto detailing services in columbia sc, mobile car interior detailing, professional interior car detailing, leather conditioning, stain removal, odor elimination, pet hair removal"
         canonical="https://mikahsmobiledetailingsc.com/services/interior-detailing/"
         ogImage="https://mikahsmobiledetailingsc.com/interior1.jpg"
@@ -288,7 +286,7 @@ const InteriorDetailingPage: React.FC = () => {
                     <div>
                       <strong>Complete Vacuum Service:</strong> Deep vacuum of all surfaces including seats, carpets,
                       trunk, and under seats. Compressed air removes debris from crevices.
-                    
+
       </div>
                   </li>
                   <li className="flex items-start gap-3">
@@ -296,14 +294,6 @@ const InteriorDetailingPage: React.FC = () => {
                     <div>
                       <strong>Professional Steam Cleaning:</strong> Steam kills 99.9% of bacteria while deep cleaning
                       all surfaces, vents, and hard-to-reach areas.
-                    
-      </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-6 h-6 text-orange-500 flex-shrink-0 mt-1" />
-                    <div>
-                      <strong>Shampoo &amp; Extraction:</strong> Upholstery, carpets, and floor mats shampooed and
-                      hot-water extracted for a true deep clean.
 
       </div>
                   </li>
@@ -312,7 +302,6 @@ const InteriorDetailingPage: React.FC = () => {
                     <div>
                       <strong>Stain Removal:</strong> Professional spot removers and hot water extraction tackle
                       coffee, food, grease, and other stubborn stains.
-
       </div>
                   </li>
                   <li className="flex items-start gap-3">
@@ -412,15 +401,14 @@ const InteriorDetailingPage: React.FC = () => {
                   
       </div>
                   <p className="text-gray-700 mb-2">
-                    <strong>First visit $350 · eligible return $175</strong><br />Book the same vehicle by day 90 after a verified completed interior or full detail; service by day 97. About 2.5 hours.
+                    <strong>Starting at $200</strong>
                   </p>
                   <p className="text-sm text-gray-600 mb-3">
-                    Now includes a full deep clean — steam cleaning plus shampoo &amp; extraction of
-                    upholstery and carpets. Pricing varies by vehicle condition.
+                    Pricing varies by vehicle condition.
                   </p>
                   <div className="flex items-center gap-3">
                     <Clock className="w-6 h-6 text-orange-600" />
-                    <span className="font-semibold">Duration: 2.5 hours</span>
+                    <span className="font-semibold">Duration: 2-3 hours</span>
 
       </div>
 
@@ -431,8 +419,7 @@ const InteriorDetailingPage: React.FC = () => {
                   <a href="/services/odor-stain-removal/" className="text-orange-600 font-semibold hover:underline">
                     odor &amp; stain removal service
                   </a>{' '}
-                  - $250 standalone, or if the interior also needs a full deep cleaning, that's our
-                  Level 3 Disaster Detail at $650.
+                  - $250 standalone or $400 with a full interior steam &amp; shampoo.
                 </p>
               
       </div>
@@ -641,12 +628,6 @@ const InteriorDetailingPage: React.FC = () => {
       </div>
           
       </div>
-        </section>
-
-                <section className="py-10 bg-white">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <MaintenancePitch variant="card" />
-          </div>
         </section>
 
         <Footer />

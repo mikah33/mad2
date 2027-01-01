@@ -264,8 +264,6 @@ const RecentProjects: React.FC = () => {
             <div
               key={project.id}
               className="rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300"
-              itemScope
-              itemType={project.type === 'video' ? "https://schema.org/VideoObject" : "https://schema.org/ImageObject"}
             >
               {project.type === 'video' ? (
                 <video
@@ -288,15 +286,12 @@ const RecentProjects: React.FC = () => {
                     alt={`${project.title} - Professional auto detailing services columbia sc results`}
                     title={project.title}
                     loading="lazy"
-                    itemProp="image"
                     className="w-full h-64 md:h-80 object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </picture>
               )}
               <div className="p-4 bg-gray-50">
-                <h3 className="text-xl font-bold text-gray-800" itemProp="name">{project.title}</h3>
-                <meta itemProp="description" content={project.description} />
-                <meta itemProp="datePublished" content={project.datePublished} />
+                <h3 className="text-xl font-bold text-gray-800">{project.title}</h3>
               </div>
             </div>
           ))}

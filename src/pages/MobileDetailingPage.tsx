@@ -2,7 +2,6 @@ import React from 'react';
 import { Truck, Phone, ChevronRight, CheckCircle, MapPin, Clock } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
-import MaintenancePitch from '../components/MaintenancePitch';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEOHead } from '../components/seo/SEOHead';
 import { generateProductSchema } from '../components/seo/StructuredData';
@@ -19,7 +18,7 @@ const MobileDetailingPage: React.FC = () => {
   const productSchema = generateProductSchema({
     name: "Mobile Auto Detailing Service",
     description: "Professional mobile car detailing at your location. Detailing car near me service in Columbia SC. We bring all equipment, water, and power to your home, office, or preferred location.",
-    price: "175",
+    price: "225",
     features: [
       "Mobile detailing service",
       "On-location car detailing",
@@ -55,7 +54,7 @@ const MobileDetailingPage: React.FC = () => {
       "@type": "Offer",
       "price": "225",
       "priceCurrency": "USD",
-      "description": "Level 1 Maintenance Detail - Interior & Exterior, for vehicles detailed by us within the last 90 days"
+      "description": "Basic Detail Package - Interior & Exterior"
     },
     "description": "Professional mobile car detailing service in Columbia and Lexington SC. We come to your location with all equipment needed.",
     "url": "https://mikahsmobiledetailingsc.com/services/mobile-detailing"
@@ -66,8 +65,8 @@ const MobileDetailingPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Mobile Detailing Near Me | Columbia & Lexington SC | Mikah's"
-        description="Mobile car detailing near you in Columbia & Lexington SC. We come to your home or office — full details from $375. Same day available. 5-star rated. Call (803) 667-8731."
+        title="At-Home Mobile Detailing Near Me | Columbia & Lexington SC"
+        description="At-home car detailing in Columbia & Lexington SC: we come to your driveway with our own water and power. Details from $125, full detail $225. (803) 667-8731."
         keywords="auto detailing services columbia sc, mobile car detailing near me, detailing car near me, automotive detail near me, car interior detailing, mobile detailing columbia sc, auto detailing services in columbia sc, mobile automotive detailing, professional car detailing columbia sc"
         canonical="https://mikahsmobiledetailingsc.com/services/mobile-detailing/"
         ogImage="https://mikahsmobiledetailingsc.com/exterior3.jpg"
@@ -138,6 +137,45 @@ const MobileDetailingPage: React.FC = () => {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="at-home-detailing" className="py-16">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 className="text-3xl font-bold text-center mb-6">At-Home Car Detailing: We Come to Your Driveway</h2>
+            <p className="text-lg text-gray-700 mb-6">
+              At-home detailing means the whole detail happens where your car already sits: your driveway, your garage,
+              or the street in front of your house. You don't drive anywhere, wait in a lobby, or arrange a ride.
+              We pull up with our own water tank, generator, and equipment, and you get your day back.
+            </p>
+            <div className="grid md:grid-cols-2 gap-6 mb-6">
+              <div className="bg-blue-50 p-6 rounded-lg">
+                <h3 className="text-xl font-bold mb-3">What we need from you</h3>
+                <ul className="space-y-2 text-gray-700">
+                  <li className="flex items-start"><CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" />A spot with room to walk around the vehicle</li>
+                  <li className="flex items-start"><CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" />Access to the car (keys, or leave it unlocked)</li>
+                  <li className="flex items-start"><CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" />That's it. No hose, no outlet, no need to be home</li>
+                </ul>
+              </div>
+              <div className="bg-blue-50 p-6 rounded-lg">
+                <h3 className="text-xl font-bold mb-3">How long it takes at your home</h3>
+                <ul className="space-y-2 text-gray-700">
+                  <li>• <a href="/services/exterior-detailing/" className="text-blue-600 hover:underline">Exterior detail</a>: from $125</li>
+                  <li>• <a href="/services/full-detail/" className="text-blue-600 hover:underline">Basic Detail</a> (inside and out): $225, about 2–3 hours</li>
+                  <li>• <a href="/services/full-detail/" className="text-blue-600 hover:underline">Factory Reset</a> deep clean: $375, about 3–4 hours</li>
+                </ul>
+              </div>
+            </div>
+            <p className="text-gray-700">
+              We do at-home details in every neighborhood around Columbia, plus{' '}
+              <a href="/locations/lexington-sc/" className="text-blue-600 hover:underline">Lexington</a>,{' '}
+              <a href="/locations/irmo-sc/" className="text-blue-600 hover:underline">Irmo</a>,{' '}
+              <a href="/locations/irmo-sc/ballentine-irmo-sc/" className="text-blue-600 hover:underline">Ballentine</a>,{' '}
+              <a href="/locations/chapin-sc/" className="text-blue-600 hover:underline">Chapin</a>,{' '}
+              <a href="/locations/west-columbia/" className="text-blue-600 hover:underline">West Columbia</a> and{' '}
+              <a href="/locations/cayce-sc/" className="text-blue-600 hover:underline">Cayce</a>.
+              Full price list on the <a href="/pricing/" className="text-blue-600 hover:underline">pricing page</a>.
+            </p>
           </div>
         </section>
 
@@ -353,12 +391,6 @@ const MobileDetailingPage: React.FC = () => {
                 Call (803) 667-8731
               </a>
             </div>
-          </div>
-        </section>
-
-                <section className="py-10 bg-white">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <MaintenancePitch variant="card" />
           </div>
         </section>
 
